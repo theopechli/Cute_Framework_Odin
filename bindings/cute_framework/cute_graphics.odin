@@ -70,6 +70,10 @@ TextureParams :: struct {
 	mip_lod_bias:     c.float,
 	max_anisotropy:   c.float,
 	stream:           bool,
+	texture_type:     TextureType,
+	layer_count:      c.int,
+	compare_enable:   bool,
+	compare_function: CompareFunction,
 }
 
 @(link_prefix = "cf_", default_calling_convention = "c")
@@ -160,7 +164,7 @@ MAX_CANVAS_TARGETS :: 8
 CanvasParams :: struct {
 	name: cstring,
 
-	data: struct #raw_union {
+	using _: struct #raw_union {
 		target: TextureParams,
 		targets: [MAX_CANVAS_TARGETS]TextureParams,
 	},
@@ -185,6 +189,7 @@ foreign lib {
 	canvas_defaults                 :: proc(w: c.int, h: c.int) -> CanvasParams ---
 	make_canvas                     :: proc(canvas_params: CanvasParams) -> Canvas ---
 	destroy_canvas                  :: proc(canvas: Canvas) ---
+	canvas_get_size                 :: proc(canvas: Canvas, w: ^i32, h: ^i32) ---
 	canvas_get_target               :: proc(canvas: Canvas) -> Texture ---
 	canvas_get_depth_stencil_target :: proc(canvas: Canvas) -> Texture ---
 	clear_canvas                    :: proc(canvas: Canvas) ---

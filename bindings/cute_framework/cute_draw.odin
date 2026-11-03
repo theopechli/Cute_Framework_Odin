@@ -7,18 +7,15 @@ foreign lib {
 	draw_sprite               :: proc(sprite: ^Sprite) ---
 	draw_sprite_9_slice       :: proc(sprite: ^Sprite) ---
 	draw_sprite_9_slice_tiled :: proc(sprite: ^Sprite) ---
-	draw_quad                 :: proc(bb: Aabb, thickness: c.float, rounding: c.float) ---
+	draw_quad                 :: proc(bb: Aabb, thickness, rounding: c.float) ---
 	draw_quad_fill            :: proc(bb: Aabb, rounding: c.float) ---
 	draw_quad_fill2           :: proc(p0: V2, p1: V2, p2: V2, p3: V2, rounding: c.float) ---
 }
 
-draw_box :: #force_inline proc "c" (bb: Aabb, thickness: c.float, rounding: c.float) { draw_quad(bb, thickness, rounding) }
-
-draw_box_rounded :: #force_inline proc "c" (bb: Aabb, thickness: c.float, radius: c.float) { draw_box(bb, thickness, radius) }
-
-draw_box_fill :: #force_inline proc "c" (bb: Aabb, rounding: c.float) { draw_quad_fill(bb, rounding) }
-
-draw_box_rounded_fill :: #force_inline proc "c" (bb: Aabb, radius: c.float) { draw_box_fill(bb, radius) }
+draw_box              :: #force_inline proc "contextless" (bb: Aabb, thickness, rounding: c.float) { draw_quad(bb, thickness, rounding) }
+draw_box_rounded      :: #force_inline proc "contextless" (bb: Aabb, thickness, radius: c.float) { draw_box(bb, thickness, radius) }
+draw_box_fill         :: #force_inline proc "contextless" (bb: Aabb, rounding: c.float) { draw_quad_fill(bb, rounding) }
+draw_box_rounded_fill :: #force_inline proc "contextless" (bb: Aabb, radius: c.float) { draw_box_fill(bb, radius) }
 
 @(link_prefix = "cf_", default_calling_convention = "c")
 foreign lib {
@@ -27,11 +24,13 @@ foreign lib {
 	draw_circle_fill             :: proc(circle: Circle) ---
 	draw_circle_fill2            :: proc(p: V2, r: c.float) ---
 	draw_capsule                 :: proc(capsule: Capsule, thickness: c.float) ---
+	draw_capsule_fill            :: proc(capsule: Capsule) ---
 	draw_line                    :: proc(p0: V2, p1: V2, thickness: c.float) ---
 	draw_polyline                :: proc(points: [^]V2, count: c.int, thickness: c.float, loop: bool) ---
 	draw_bezier_line             :: proc(a: V2, c0: V2, b: V2, iters: c.int, thickness: c.float) ---
 	draw_push_layer              :: proc(layer: c.int) ---
 	draw_pop_layer               :: proc() -> c.int ---
+	draw_peek_layer              :: proc() -> c.int ---
 	draw_push_color              :: proc(c: Color) ---
 	draw_pop_color               :: proc() -> Color ---
 	draw_push_glow               :: proc(col: Color, radius: c.float) ---

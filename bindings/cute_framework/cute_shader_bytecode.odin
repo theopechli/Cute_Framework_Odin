@@ -61,3 +61,10 @@ PixelFormat :: enum c.int {
 	D24_UNORM_S8_UINT,
 	D32_FLOAT_S8_UINT,
 }
+
+TextureType :: enum c.int {
+	_2D,
+	CUBE,
+	_3D,
+	_2D_ARRAY,
+}
