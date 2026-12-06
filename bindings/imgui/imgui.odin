@@ -2497,12 +2497,13 @@ foreign lib {
 	// - Important: Dockspaces need to be submitted _before_ any window they can host. Submit it early in your frame!
 	// - Important: Dockspaces need to be kept alive if hidden, otherwise windows docked into it will be undocked.
 	//   e.g. if you have multiple tabs with a dockspace inside each tab: submit the non-visible dockspaces with ImGuiDockNodeFlags_KeepAliveOnly.
-	@(link_name="ImGui_DockSpace")             DockSpace             :: proc(dockspace_id: ID, size: Vec2 = {0, 0}, flags: DockNodeFlags = {}, window_class: ^WindowClass = nil) -> ID            ---
-	@(link_name="ImGui_DockSpaceOverViewport") DockSpaceOverViewport :: proc(dockspace_id: ID = {}, viewport: ^Viewport = nil, flags: DockNodeFlags = {}, window_class: ^WindowClass = nil) -> ID ---
-	@(link_name="ImGui_SetNextWindowDockID")   SetNextWindowDockID   :: proc(dock_id: ID, cond: Cond = {})                                                                                        --- // set next window dock id
-	@(link_name="ImGui_SetNextWindowClass")    SetNextWindowClass    :: proc(window_class: ^WindowClass)                                                                                          --- // set next window class (control docking compatibility + provide hints to platform backend via custom viewport flags and platform parent/child relationship)
-	@(link_name="ImGui_GetWindowDockID")       GetWindowDockID       :: proc() -> ID                                                                                                              ---
-	@(link_name="ImGui_IsWindowDocked")        IsWindowDocked        :: proc() -> bool                                                                                                            --- // is current window docked into another window?
+	@(link_name="ImGui_DockSpace")               DockSpace               :: proc(dockspace_id: ID, size: Vec2 = {0, 0}, flags: DockNodeFlags = {}, window_class: ^WindowClass = nil) -> ID            ---
+	@(link_name="ImGui_DockSpaceOverViewport")   DockSpaceOverViewport   :: proc(dockspace_id: ID = {}, viewport: ^Viewport = nil, flags: DockNodeFlags = {}, window_class: ^WindowClass = nil) -> ID ---
+	@(link_name="ImGui_DockSpaceOverViewportEx") DockSpaceOverViewportEx :: proc(dockspace_id: ID, viewport: ^Viewport, flags: DockNodeFlags, window_class: ^WindowClass) -> ID ---
+	@(link_name="ImGui_SetNextWindowDockID")     SetNextWindowDockID     :: proc(dock_id: ID, cond: Cond = {})                                                                                        --- // set next window dock id
+	@(link_name="ImGui_SetNextWindowClass")      SetNextWindowClass      :: proc(window_class: ^WindowClass)                                                                                          --- // set next window class (control docking compatibility + provide hints to platform backend via custom viewport flags and platform parent/child relationship)
+	@(link_name="ImGui_GetWindowDockID")         GetWindowDockID         :: proc() -> ID                                                                                                              ---
+	@(link_name="ImGui_IsWindowDocked")          IsWindowDocked          :: proc() -> bool                                                                                                            --- // is current window docked into another window?
 	// Logging/Capture
 	// - All text output from the interface can be captured into tty/file/clipboard. By default, tree nodes are automatically opened during logging.
 	@(link_name="ImGui_LogToTTY")       LogToTTY       :: proc(auto_open_depth: c.int = -1)                          --- // start logging to tty (stdout)

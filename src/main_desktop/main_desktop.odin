@@ -30,7 +30,5 @@ main :: proc() {
 	game.init(strings.clone_to_cstring(os.args[0]))
 	defer game.fini()
 
-	for game.should_run() {
-		game.update()
-	}
+	for game.should_run() do game.update()
 }

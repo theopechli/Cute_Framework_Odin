@@ -117,7 +117,7 @@ if [[ "$mode" == debug ]]; then
 else
 	odin_flags+=(
 		-o:speed -no-bounds-check
-		-warnings-as-errors -disallow-do
+		-warnings-as-errors
 		-strict-style -vet -vet-cast -vet-tabs -vet-using-param
 	)
 fi

@@ -33,6 +33,8 @@ foreign lib {
 	draw_peek_layer              :: proc() -> c.int ---
 	draw_push_color              :: proc(c: Color) ---
 	draw_pop_color               :: proc() -> Color ---
+	draw_push_dash               :: proc(on_length, off_length, phase: c.float) ---
+	draw_pop_dash                :: proc() ---
 	draw_push_glow               :: proc(col: Color, radius: c.float) ---
 	draw_pop_glow                :: proc() ---
 	draw_push_shape_aa           :: proc(aa: c.float) ---
@@ -145,4 +147,24 @@ foreign lib {
 	screen_bounds_to_world :: proc() -> Aabb ---
 	draw_canvas            :: proc(canvas: Canvas, position: V2, scale: V2) ---
 	render_to              :: proc(canvas: Canvas, clear: bool = false) ---
+}
+
+AtlasSubImage :: struct {
+	/* @member Must be a unique number for all sub-images across all atlases. You should start at 0 and increment for each unique id you need. */
+	image_id: c.uint64_t,
+
+	/* @member The width and height, in pixels, of the sub-image. */
+	w, h: c.int,
+
+	/* @member u coordinate in the premade atlas. */
+	minx, miny: c.float,
+
+	/* @member v coordinate in the premade atlas. */
+	maxx, maxy: c.float,
+}
+
+@(link_prefix = "cf_", default_calling_convention = "c")
+foreign lib {
+	register_premade_atlas :: proc(png_path: cstring, sub_image_count: c.int, sub_images: [^]AtlasSubImage) -> Texture ---
+	make_premade_sprite    :: proc(image_id: c.uint64_t) -> Sprite ---
 }

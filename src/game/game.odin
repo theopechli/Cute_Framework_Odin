@@ -5,11 +5,11 @@ import la "core:math/linalg"
 import "core:time"
 
 import cf "cf:cute_framework"
-@(require) import imgui "cf:imgui"
+import imgui "cf:imgui"
 
-WINDOW_TITLE  :: "Game"
-WINDOW_WIDTH  :: 640
-WINDOW_HEIGHT :: 360
+WINDOW_TITLE :: "Game"
+WINDOW_WIDTH :: 1280
+WINDOW_HEIGHT :: 720
 
 Vec2 :: [2]f32
 
@@ -17,8 +17,8 @@ Position :: Vec2
 Velocity :: Vec2
 
 Player :: struct {
-	pos:   Position,
-	vel:   Velocity,
+	pos: Position,
+	vel: Velocity,
 	speed: f32,
 }
 
@@ -34,27 +34,12 @@ init :: proc(argv0: cstring) {
 
 	options := cf.AppOptionFlags{.WINDOW_POS_CENTERED_BIT}
 
-	when ODIN_OS == .JS {
-		options += {.FILE_SYSTEM_DONT_DEFAULT_MOUNT_BIT}
-	}
+	when ODIN_OS == .JS do options += {.FILE_SYSTEM_DONT_DEFAULT_MOUNT_BIT}
 
-	result := cf.make_app(
-		WINDOW_TITLE,
-		0,
-		0,
-		0,
-		WINDOW_WIDTH,
-		WINDOW_HEIGHT,
-		options,
-		argv0,
-	)
-	if cf.is_error(result) {
-		log.panic("failed to make CF app:", result.details)
-	}
+	result := cf.make_app(WINDOW_TITLE, 0, 0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, options, argv0)
+	log.assertf(!cf.is_error(result), "failed to make CF app: %v", result.details)
 
-	when ODIN_DEBUG {
-		cf.app_init_imgui()
-	}
+	cf.app_init_imgui()
 
 	cf.clear_color(0.1, 0.1, 0.2, 1.0)
 
@@ -66,6 +51,8 @@ init :: proc(argv0: cstring) {
 
 fini :: proc() {
 	cf.destroy_app()
+
+	when ODIN_DEBUG do free(g_ctx)
 }
 
 update :: proc() {
@@ -73,36 +60,28 @@ update :: proc() {
 
 	cf.app_update()
 
-	if cf.key_just_pressed(.KEY_ESCAPE) {
-		cf.app_signal_shutdown()
-	}
+	if cf.key_just_pressed(.KEY_ESCAPE) do cf.app_signal_shutdown()
 
 	dir: Vec2
-	if cf.key_down(.KEY_W) {
-		dir.y += 1
-	}
-	if cf.key_down(.KEY_S) {
-		dir.y -= 1
-	}
-	if cf.key_down(.KEY_A) {
-		dir.x -= 1
-	}
-	if cf.key_down(.KEY_D) {
-		dir.x += 1
-	}
+
+	if cf.key_down(.KEY_W) do dir.y += 1
+	if cf.key_down(.KEY_S) do dir.y -= 1
+	if cf.key_down(.KEY_A) do dir.x -= 1
+	if cf.key_down(.KEY_D) do dir.x += 1
+
 	dir = la.normalize0(dir)
 
 	player := &g_ctx.player
 	player.vel = dir * player.speed
 	player.pos += player.vel * cf.DELTA_TIME
 
-	when ODIN_DEBUG {
-		if imgui.Begin("Stats", nil, {}) {
-			imgui.Text("FPS: %.2f", cf.app_get_framerate())
-			imgui.Text("Frame Time (ms): %.2f", g_ctx.frame_time)
-		}
-		imgui.End()
+	imgui.DockSpaceOverViewportEx(0, nil, {.PassthruCentralNode}, nil)
+
+	if imgui.Begin("Stats", nil, {}) {
+		imgui.Text("FPS: %.2f", cf.app_get_framerate())
+		imgui.Text("Frame Time (ms): %.2f", g_ctx.frame_time)
 	}
+	imgui.End()
 
 	cf.draw_push()
 
