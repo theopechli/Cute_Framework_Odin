@@ -75,8 +75,6 @@ update :: proc() {
 	player.vel = dir * player.speed
 	player.pos += player.vel * cf.DELTA_TIME
 
-	imgui.DockSpaceOverViewportEx(0, nil, {.PassthruCentralNode}, nil)
-
 	if imgui.Begin("Stats", nil, {}) {
 		imgui.Text("FPS: %.2f", cf.app_get_framerate())
 		imgui.Text("Frame Time (ms): %.2f", g_ctx.frame_time)

@@ -2,6 +2,8 @@ package cute_framework
 
 import "core:c"
 
+import sdl "vendor:sdl3"
+
 DisplayID :: distinct c.uint32_t
 
 AppOptionFlags :: distinct bit_set[AppOptionFlagBits; c.int]
@@ -34,19 +36,26 @@ foreign lib {
 
 @(link_prefix = "cf_", default_calling_convention = "c")
 foreign lib {
-	make_app :: proc(window_title: cstring, display_id: DisplayID, x: c.int, y: c.int, w: c.int, h: c.int, options: AppOptionFlags, argv0: cstring) -> Result ---
-	destroy_app          :: proc() ---
-	app_is_running       :: proc() -> bool ---
-	app_signal_shutdown  :: proc() ---
-	app_update           :: proc(on_update: OnUpdateFn = nil) ---
-	app_draw_onto_screen :: proc(clear: bool = false) -> c.int ---
-	app_get_size         :: proc(w: ^c.int, h: ^c.int) ---
-	app_get_pixel_scale  :: proc() -> c.float ---
-	app_set_size         :: proc(w: c.int, h: c.int) ---
-	app_was_resized      :: proc() -> bool ---
-	app_was_minimized    :: proc() -> bool ---
-	app_was_restored     :: proc() -> bool ---
-	app_init_imgui       :: proc() -> rawptr ---
+	make_app                      :: proc(window_title: cstring, display_id: DisplayID, x, y, w, h: c.int, options: AppOptionFlags, argv0: cstring) -> Result ---
+	destroy_app                   :: proc() ---
+	app_is_running                :: proc() -> bool ---
+	app_signal_shutdown           :: proc() ---
+	app_update                    :: proc(on_update: OnUpdateFn = nil) ---
+	app_draw_onto_screen          :: proc(clear: bool = false) -> c.int ---
+	app_get_size                  :: proc(w, h: ^c.int) ---
+	app_get_width                 :: proc() -> c.int ---
+	app_get_height                :: proc() -> c.int ---
+	app_get_display_scale         :: proc() -> c.float ---
+	app_display_scale_was_changed :: proc() -> bool ---
+	app_get_pixel_scale           :: proc() -> c.float ---
+	app_set_size                  :: proc(w, h: c.int) ---
+	app_get_position              :: proc(x, y: ^c.int) ---
+	app_set_position              :: proc(x, y: c.int) ---
+	app_center_window             :: proc() ---
+	app_was_resized               :: proc() -> bool ---
+	app_was_minimized             :: proc() -> bool ---
+	app_was_restored              :: proc() -> bool ---
+	app_init_imgui                :: proc() -> rawptr ---
 }
 
 MSAA :: enum c.int {
@@ -66,7 +75,7 @@ PresentMode :: enum c.int {
 foreign lib {
 	app_set_msaa                       :: proc(sample_count: c.int) -> bool ---
 	app_get_canvas                     :: proc() -> Canvas ---
-	app_set_canvas_size                :: proc(w: c.int, h: c.int) ---
+	app_set_canvas_size                :: proc(w, h: c.int) ---
 	app_get_canvas_width               :: proc() -> c.int ---
 	app_get_canvas_height              :: proc() -> c.int ---
 	app_set_present_mode               :: proc(mode: PresentMode) -> bool ---
@@ -75,4 +84,9 @@ foreign lib {
 	app_set_borderless_fullscreen_mode :: proc() ---
 	app_set_fullscreen_mode            :: proc() ---
 	app_get_framerate                  :: proc() -> c.float ---
+}
+
+@(link_prefix = "cf_", default_calling_convention = "c")
+foreign lib {
+	app_get_window :: proc() -> ^sdl.Window ---
 }
