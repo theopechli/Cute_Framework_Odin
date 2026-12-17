@@ -16,13 +16,20 @@ foreign lib {
 	audio_set_pause :: proc(true_for_paused: bool) ---
 }
 
+@(link_prefix = "cf_", default_calling_convention = "c")
+foreign lib {
+	music_play       :: proc(audio_source: Audio, fade_in_time: c.float) ---
+	music_stop       :: proc(fade_in_time: c.float) ---
+	music_set_volume :: proc(volume: c.float) ---
+}
+
 SoundParams :: struct {
-	paused:       bool,
-	looped:       bool,
-	volume:       c.float,
-	pan:          c.float,
-	pitch:        c.float,
-	start_time:   c.float,
+	paused: bool,
+	looped: bool,
+	volume: c.float,
+	pan: c.float,
+	pitch: c.float,
+	start_time: c.float,
 }
 
 sound_params_defaults :: #force_inline proc "c" () -> SoundParams {
